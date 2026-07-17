@@ -1,0 +1,197 @@
+@import "tailwindcss";
+/* =========================================================
+   APP BACKGROUND
+========================================================= */
+
+body{
+
+    position:relative;
+
+    background:
+    radial-gradient(circle at top left,
+    rgba(34,211,238,.08),
+    transparent 35%),
+
+    radial-gradient(circle at top right,
+    rgba(139,92,246,.08),
+    transparent 40%),
+
+    radial-gradient(circle at bottom,
+    rgba(29,185,84,.08),
+    transparent 45%),
+
+    #050505;
+
+}
+
+/* =========================================================
+   AMBIENT BLOBS
+========================================================= */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+width:650px;
+
+height:650px;
+
+top:-220px;
+
+left:-180px;
+
+background:
+
+radial-gradient(circle,
+rgba(34,211,238,.12),
+transparent 70%);
+
+filter:blur(90px);
+
+pointer-events:none;
+
+animation:blobMove 32s ease-in-out infinite;
+
+z-index:-2;
+
+}
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+width:700px;
+
+height:700px;
+
+right:-250px;
+
+bottom:-250px;
+
+background:
+
+radial-gradient(circle,
+rgba(29,185,84,.10),
+transparent 70%);
+
+filter:blur(120px);
+
+pointer-events:none;
+
+animation:blobMove2 38s ease-in-out infinite;
+
+z-index:-2;
+
+}
+
+/* =========================================================
+   NOISE LAYER
+========================================================= */
+
+html::before{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+pointer-events:none;
+
+opacity:.035;
+
+background-image:
+
+radial-gradient(circle,#ffffff 1px,transparent 1px);
+
+background-size:7px 7px;
+
+z-index:-1;
+
+}
+
+/* =========================================================
+   KEYFRAMES
+========================================================= */
+
+@keyframes blobMove{
+
+0%{
+
+transform:
+translate(0,0);
+
+}
+
+25%{
+
+transform:
+translate(70px,30px);
+
+}
+
+50%{
+
+transform:
+translate(30px,90px);
+
+}
+
+75%{
+
+transform:
+translate(-20px,40px);
+
+}
+
+100%{
+
+transform:
+translate(0,0);
+
+}
+
+}
+
+@keyframes blobMove2{
+
+0%{
+
+transform:
+translate(0,0);
+
+}
+
+25%{
+
+transform:
+translate(-60px,-40px);
+
+}
+
+50%{
+
+transform:
+translate(-30px,-90px);
+
+}
+
+75%{
+
+transform:
+translate(30px,-40px);
+
+}
+
+100%{
+
+transform:
+translate(0,0);
+
+}
+
+}
